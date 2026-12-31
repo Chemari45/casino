@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casino</title>
+<meta name="theme-color" content="#111318">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<header>
+  <div class="cab">
+    <h1>🎰 Casino</h1>
+    <button id="update-btn" class="update">🔄 Actualizar · v1</button>
+  </div>
+  <nav class="tabs" aria-label="Juego">
+    <button id="tab-poker" class="tab on">🃏 Póker</button>
+    <button id="tab-blackjack" class="tab">🂡 Blackjack</button>
+  </nav>
+</header>
+<main>
+  <div class="card aviso"><strong>Juega con cabeza:</strong> esto ayuda a decidir, pero la casa siempre tiene ventaja y nada es seguro.</div>
+
+  <!-- ============ PÓKER ============ -->
+  <section id="sec-poker">
+    <nav class="subtabs" aria-label="Póker">
+      <button id="pk-tab-entrenar" class="subtab on">Entrenar</button>
+      <button id="pk-tab-jugando" class="subtab">Jugando</button>
+    </nav>
+
+    <div id="pk-entrenar" class="card">
+      <div class="marcador" id="pk-marcador">Aciertos: 0 de 0</div>
+      <p class="hint centro">Te doy tus cartas, las de la mesa y la apuesta. Tú decides: ¿igualas o te retiras?</p>
+      <div id="pk-t-mesa"></div>
+      <div class="bote" id="pk-t-bote"></div>
+      <div class="acciones">
+        <button class="accion verde" id="pk-t-iguala">IGUALA</button>
+        <button class="accion roja" id="pk-t-retira">RETÍRATE</button>
+      </div>
+      <div id="pk-t-resultado"></div>
+      <button class="grande oro" id="pk-t-siguiente" hidden>Siguiente mano →</button>
+    </div>
+
+    <div id="pk-jugando" class="card" hidden>
+      <p class="hint">Toca tus dos cartas y luego las de la mesa según salgan (flop, turn y river). Primero el número o letra, luego el palo.</p>
+      <div id="pk-j-mesa"></div>
+      <div class="fila-cartas" id="pk-j-rangos"></div>
+      <div class="fila-cartas" id="pk-j-palos"></div>
+      <div class="mini-acciones">
+        <button id="pk-j-deshacer">↩ Quitar última</button>
+        <button id="pk-j-limpiar">Limpiar</button>
+      </div>
+      <label class="campo">Bote ahora (€)
+        <input id="pk-j-bote" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej.: 40">
+      </label>
+      <label class="campo">Apuesta que tienes que igualar (€, 0 si nadie ha apostado)
+        <input id="pk-j-igualar" type="number" inputmode="decimal" min="0" step="any" placeholder="Ej.: 10">
+      </label>
+      <div class="campo">Rivales en la mano
+        <div class="fila-cartas" id="pk-j-rivales">
+          <button data-rivales="1" class="on">1</button>
+          <button data-rivales="2">2</button>
+          <button data-rivales="3">3</button>
+          <button data-rivales="4">4+</button>
+        </div>
+      </div>
+      <div id="pk-j-respuesta"></div>
+    </div>
+  </section>
+
+  <!-- ============ BLACKJACK ============ -->
+  <section id="sec-blackjack" hidden>
+    <nav class="subtabs" aria-label="Blackjack">
+      <button id="bj-tab-entrenar" class="subtab on">Entrenar</button>
+      <button id="bj-tab-jugando" class="subtab">Jugando</button>
+    </nav>
+
+    <div id="bj-entrenar" class="card">
+      <div class="marcador" id="bj-marcador">Aciertos: 0 de 0</div>
+      <p class="hint centro">Te reparto una mano. Tú decides qué hacer.</p>
+      <div id="bj-t-mesa"></div>
+      <div class="acciones cuatro">
+        <button class="accion verde" data-bj="pide">PIDE</button>
+        <button class="accion azul" data-bj="plantate">PLÁNTATE</button>
+        <button class="accion oro" data-bj="dobla">DOBLA</button>
+        <button class="accion morada" data-bj="divide">DIVIDE</button>
+      </div>
+      <div id="bj-t-resultado"></div>
+      <button class="grande oro" id="bj-t-siguiente" hidden>Siguiente mano →</button>
+    </div>
+
+    <div id="bj-jugando" class="card" hidden>
+      <p class="hint"><strong>1.</strong> Toca tus cartas. <strong>2.</strong> Toca la carta visible de la casa. La respuesta sale al instante.</p>
+      <h3>Tus cartas <span class="suave" id="bj-j-tuyas-txt"></span></h3>
+      <div class="fila-cartas" id="bj-j-tuyas"></div>
+      <div class="mini-acciones">
+        <button id="bj-j-deshacer">↩ Quitar última</button>
+        <button id="bj-j-limpiar">Limpiar</button>
+      </div>
+      <h3>Carta de la casa</h3>
+      <div class="fila-cartas" id="bj-j-casa"></div>
+      <div id="bj-j-respuesta"></div>
+      <hr>
+      <h3>¿Tienes un pantallazo?</h3>
+      <p class="hint">Súbelo para mirarlo aquí al lado, pero ojo: la app <strong>no lee las cartas de la foto</strong> de forma fiable. Lo rápido y seguro es tocar las cartas en los botones de arriba: son tres toques.</p>
+      <label class="grande gris archivo">📷 Subir pantallazo
+        <input id="bj-j-foto" type="file" accept="image/*" hidden>
+      </label>
+      <img id="bj-j-foto-img" alt="Tu pantallazo" hidden>
+    </div>
+  </section>
+</main>
+<script src="app.js?v=1"></script>
+</body>
+</html>
