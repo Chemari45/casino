@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#111318">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
 <header>
   <div class="cab">
     <h1>🎰 Casino</h1>
-    <button id="update-btn" class="update">🔄 Actualizar · v1</button>
+    <button id="update-btn" class="update">🔄 Actualizar · v2</button>
   </div>
   <nav class="tabs" aria-label="Juego">
     <button id="tab-poker" class="tab on">🃏 Póker</button>
@@ -29,6 +29,12 @@
       <button id="pk-tab-entrenar" class="subtab on">Entrenar</button>
       <button id="pk-tab-jugando" class="subtab">Jugando</button>
     </nav>
+    <label class="pantallazo-btn">📷 Subir pantallazo
+      <input id="pk-foto" type="file" accept="image/*" hidden>
+    </label>
+    <p class="hint pantallazo-nota">El pantallazo se muestra aquí para mirarlo; las cartas se meten con los botones.</p>
+    <img id="pk-foto-img" class="pantallazo-img" alt="Tu pantallazo" hidden>
+
 
     <div id="pk-entrenar" class="card">
       <div class="marcador" id="pk-marcador">Aciertos: 0 de 0</div>
@@ -76,6 +82,12 @@
       <button id="bj-tab-entrenar" class="subtab on">Entrenar</button>
       <button id="bj-tab-jugando" class="subtab">Jugando</button>
     </nav>
+    <label class="pantallazo-btn">📷 Subir pantallazo
+      <input id="bj-foto" type="file" accept="image/*" hidden>
+    </label>
+    <p class="hint pantallazo-nota">El pantallazo se muestra aquí para mirarlo; las cartas se meten con los botones.</p>
+    <img id="bj-foto-img" class="pantallazo-img" alt="Tu pantallazo" hidden>
+
 
     <div id="bj-entrenar" class="card">
       <div class="marcador" id="bj-marcador">Aciertos: 0 de 0</div>
@@ -102,16 +114,9 @@
       <h3>Carta de la casa</h3>
       <div class="fila-cartas" id="bj-j-casa"></div>
       <div id="bj-j-respuesta"></div>
-      <hr>
-      <h3>¿Tienes un pantallazo?</h3>
-      <p class="hint">Súbelo para mirarlo aquí al lado, pero ojo: la app <strong>no lee las cartas de la foto</strong> de forma fiable. Lo rápido y seguro es tocar las cartas en los botones de arriba: son tres toques.</p>
-      <label class="grande gris archivo">📷 Subir pantallazo
-        <input id="bj-j-foto" type="file" accept="image/*" hidden>
-      </label>
-      <img id="bj-j-foto-img" alt="Tu pantallazo" hidden>
     </div>
   </section>
 </main>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

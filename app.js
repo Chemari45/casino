@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = 1;
+const VERSION = 2;
 const $ = id => document.getElementById(id);
 
 /* ================= BLACKJACK: estrategia básica =================
@@ -294,13 +294,15 @@ if (typeof document !== 'undefined') {
   $('bj-j-deshacer').onclick = () => { bjMias.pop(); bjPintarJugando(); };
   $('bj-j-limpiar').onclick = () => { bjMias = []; bjCasa = null; bjPintarJugando(); };
   bjPintarJugando();
-  $('bj-j-foto').onchange = e => {
-    const f = e.target.files[0];
-    if (!f) return;
-    const img = $('bj-j-foto-img');
-    img.src = URL.createObjectURL(f);
-    img.hidden = false;
-  };
+  ['pk', 'bj'].forEach(pref => {
+    $(pref + '-foto').onchange = e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const img = $(pref + '-foto-img');
+      img.src = URL.createObjectURL(f);
+      img.hidden = false;
+    };
+  });
 
   /* ---------- Póker: entrenar ---------- */
   let pkMano = null, pkAciertos = 0, pkJugadas = 0, pkRespondido = false;
