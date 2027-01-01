@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = 2;
+const VERSION = 3;
 const $ = id => document.getElementById(id);
 
 /* ================= BLACKJACK: estrategia básica =================
@@ -191,6 +191,22 @@ function pkConsejo(prob, bote, igualar) {
 
 /* ================= Interfaz ================= */
 if (typeof document !== 'undefined') {
+  // Marcadores de entrenamiento guardados y sincronizables
+  const leerMarcadores = () => { try { return JSON.parse(localStorage.getItem('casino_marcadores')) || {}; } catch(e) { return {}; } };
+  const guardarMarcadores = () => {
+    localStorage.setItem('casino_marcadores', JSON.stringify({pkAciertos, pkJugadas, bjAciertos, bjJugadas}));
+    if (window.SyncApp) SyncApp.changed();
+  };
+  const pintarMarcadores = () => {
+    $('pk-marcador').textContent = `Aciertos: ${pkAciertos} de ${pkJugadas}`;
+    $('bj-marcador').textContent = `Aciertos: ${bjAciertos} de ${bjJugadas}`;
+  };
+  window.__casinoRefresh = () => {
+    const m = leerMarcadores();
+    pkAciertos = m.pkAciertos|0; pkJugadas = m.pkJugadas|0;
+    bjAciertos = m.bjAciertos|0; bjJugadas = m.bjJugadas|0;
+    pintarMarcadores();
+  };
   // Pestañas principales
   const mostrar = juego => {
     $('sec-poker').hidden = juego !== 'poker';
@@ -230,7 +246,7 @@ if (typeof document !== 'undefined') {
     return r === 14 ? 11 : Math.min(r, 10);
   };
   const bjCartaVista = v => `<div class="carta">${v === 11 ? 'A' : v}</div>`;
-  let bjMano = null, bjAciertos = 0, bjJugadas = 0, bjRespondido = false;
+  let bjMano = null, bjAciertos = leerMarcadores().bjAciertos|0, bjJugadas = leerMarcadores().bjJugadas|0, bjRespondido = false;
   function bjNuevaMano() {
     bjMano = { mias: [bjCartaAzar(), bjCartaAzar()], casa: bjCartaAzar() };
     bjRespondido = false;
@@ -255,7 +271,7 @@ if (typeof document !== 'undefined') {
     const correcta = bjEstrategia(bjMano.mias, bjMano.casa);
     const acierto = b.dataset.bj === correcta.accion;
     bjJugadas++; if (acierto) bjAciertos++;
-    $('bj-marcador').textContent = `Aciertos: ${bjAciertos} de ${bjJugadas}`;
+    guardarMarcadores(); pintarMarcadores();
     $('bj-t-resultado').innerHTML = `<div class="resultado ${acierto ? 'bien' : 'mal'}">
       ${acierto ? '✅ <strong>¡Bien!</strong>' : `❌ <strong>No.</strong> Lo correcto era <strong>${BJ_NOMBRE[correcta.accion]}</strong>.`}
       <br>${correcta.porque}</div>`;
@@ -305,7 +321,7 @@ if (typeof document !== 'undefined') {
   });
 
   /* ---------- Póker: entrenar ---------- */
-  let pkMano = null, pkAciertos = 0, pkJugadas = 0, pkRespondido = false;
+  let pkMano = null, pkAciertos = leerMarcadores().pkAciertos|0, pkJugadas = leerMarcadores().pkJugadas|0, pkRespondido = false;
   function pkNuevaMano() {
     const mazo = barajaSin([]);
     for (let i = mazo.length - 1; i > 0; i--) {
@@ -333,7 +349,7 @@ if (typeof document !== 'undefined') {
     const consejo = pkConsejo(prob, pkMano.bote, pkMano.igualar);
     const acierto = iguala === (prob >= necesario);
     pkJugadas++; if (acierto) pkAciertos++;
-    $('pk-marcador').textContent = `Aciertos: ${pkAciertos} de ${pkJugadas}`;
+    guardarMarcadores(); pintarMarcadores();
     $('pk-t-resultado').innerHTML = `<div class="resultado ${acierto ? 'bien' : 'mal'}">
       ${acierto ? '✅ <strong>¡Bien!</strong>' : `❌ <strong>No.</strong> Lo correcto era <strong>${consejo.orden}</strong>.`}
       <br>${consejo.porque}</div>`;
@@ -343,6 +359,7 @@ if (typeof document !== 'undefined') {
   $('pk-t-retira').onclick = () => pkResponder(false);
   $('pk-t-siguiente').onclick = pkNuevaMano;
   pkNuevaMano();
+  pintarMarcadores();
 
   /* ---------- Póker: jugando ---------- */
   let pkMias = [], pkMesa = [], pkRango = null, pkRivales = 1;
